@@ -5,11 +5,13 @@ import { handleProjectWorkspaceRequest, isProjectWorkspaceOrganized, readWorkspa
 import { handleStageLibraryRequest } from "./stageLibrary";
 import { applyProjectStatusTransition, closeOpenStepsOfConcludedProjects, readProjectStatus } from "./projectCompletion";
 import { handleDeliveriesRequest } from "./deliveries";
+import { handleProjectMigration } from "./projectMigration";
 
 type Env = {
   DB: D1Database;
   FILES?: R2Bucket;
   ASSETS?: Fetcher;
+  MIGRATION_EXPORT_USER_IDS?: string;
 };
 
 type RecordValue = string | number | boolean | null;
@@ -64,6 +66,9 @@ export default {
     try {
       const url = new URL(request.url);
       const parts = url.pathname.split("/").filter(Boolean);
+
+      const migrationResponse = await handleProjectMigration(request, env, url);
+      if (migrationResponse) return migrationResponse;
 
       if (url.pathname === "/api/health") {
         return json({ ok: true, storage: "cloudflare-d1" });

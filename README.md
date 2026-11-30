@@ -83,6 +83,11 @@ bun run cf:deploy:assets
 
 Esse comando recompila o frontend e o Worker antes do envio. O comando `wrangler deploy` continua util para desenvolvimento, mas nao deve substituir esse fluxo de publicacao, pois ele nao aplica o ajuste de MIME dos assets.
 
+O script de publicacao esta versionado em `scripts/deploy-cloudflare-assets-mime.mjs`.
+Ele inclui a lista `vars.MIGRATION_EXPORT_USER_IDS` de `wrangler.jsonc` nos bindings
+do Worker. A exportacao de projetos para o Sisramos e documentada em
+[`docs/EXPORTACAO-MIGRACAO-PROJETOS.md`](docs/EXPORTACAO-MIGRACAO-PROJETOS.md).
+
 Antes do deploy remoto, substitua `replace-with-d1-database-id` no `wrangler.jsonc` pelo ID real do banco D1 criado na Cloudflare.
 O D1 remoto atual criado para este projeto e `central-projetos-ia`, ID `8b150f2d-db0d-433e-8f88-98b5f83b3ef8`.
 

@@ -4,6 +4,9 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-06-17",
   "workers_dev": true,
+  "vars": {
+    "MIGRATION_EXPORT_USER_IDS": "user-patrick"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

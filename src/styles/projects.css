@@ -681,3 +681,21 @@
   .projects-status-segment button span { display: none; }
   .project-create-dialog { width: 100vw; }
 }
+.migration-export-dialog { width: min(580px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); box-sizing: border-box; padding: 20px; overflow-y: auto; border: var(--border-subtle); border-radius: 8px; background: white; color: var(--color-ink); }
+.migration-export-dialog::backdrop { background: rgb(15 23 42 / 40%); }
+.migration-export-dialog h2 { font-size: 20px; margin: 0; }
+.migration-export-options, .migration-export-projects { border: 0; padding: 8px 0; margin: 8px 0; min-width: 0; }
+.migration-export-dialog legend { font-weight: 700; }
+.migration-export-dialog label { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.migration-export-dialog input { flex: none; width: 18px; height: 18px; accent-color: var(--color-primary); }
+.migration-export-projects > div { max-height: 320px; overflow-y: auto; border-block: var(--border-subtle); }
+.migration-export-projects span { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
+.migration-export-projects small { color: var(--color-muted); }
+.migration-export-dialog footer { justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+.projects-page-heading { flex-wrap: wrap; }
+.migration-export-trigger { margin-left: auto; flex-shrink: 0; }
+@media (max-width: 760px) {
+  .projects-page-heading .projects-page-title { grid-column: 1 / -1; }
+  .migration-export-trigger { margin-left: 0; padding: 8px; font-size: 12px; }
+  .migration-export-dialog { padding: 16px; }
+}

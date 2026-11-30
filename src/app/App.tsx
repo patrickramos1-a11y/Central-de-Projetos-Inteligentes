@@ -99,6 +99,7 @@ import { ApplyTemplateDialog } from "../features/projects/ApplyTemplateDialog";
 import { ClientPage } from "../features/clients/ClientPage";
 import { MaterialsConfigEditor, MaterialsRuntime } from "../features/journey/MaterialsBlock";
 import { ProjectWorkspacePanel } from "../features/workspace/ProjectWorkspacePanel";
+import { ProjectMigrationExport } from "../features/projects/ProjectMigrationExport";
 import { ClientWorkspacesDialog } from "../features/workspace/ClientWorkspacesDialog";
 import { selectWorkspaceContextPrompts, WORKSPACE_STEP_ID, type ProjectWorkspace, type WorkspaceOverview } from "../features/workspace/workspaceModel";
 
@@ -3410,6 +3411,7 @@ function ProjectsView({
           <h1>Projetos</h1>
           <span>{tables.projects.length} projetos · {tables.clients.length} clientes</span>
         </div>
+        <ProjectMigrationExport baseUrl={cloudflareApiUrl} userId={currentUser?.id ?? null} projects={filteredRows} />
         <button className="primary-button" type="button" onClick={() => { if (!supportingDataReady) onPrepareSupportingData(); setShowForm(true); }}>
           <Plus size={17} />
           Novo projeto
